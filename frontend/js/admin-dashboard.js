@@ -34,11 +34,13 @@
     const usersSec = document.getElementById('users-section');
     const companiesSec = document.getElementById('companies-section');
     const appsSec = document.getElementById('applications-section');
+    const auditSec = document.getElementById('audit-section');
 
     approvals.style.display = (activeSection === 'dashboard' || activeSection === 'approvals') ? 'block' : 'none';
     usersSec.style.display = (activeSection === 'dashboard' || activeSection === 'users') ? 'block' : 'none';
-    companiesSec.style.display = activeSection === 'companies' ? 'block' : 'none';
+    companiesSec.style.display = (activeSection === 'dashboard' || activeSection === 'companies') ? 'block' : 'none';
     appsSec.style.display = activeSection === 'applications' ? 'block' : 'none';
+    if (auditSec) auditSec.style.display = activeSection === 'dashboard' ? 'block' : 'none';
   }
 
   function render() {
@@ -56,11 +58,17 @@
       <div class="kpi-card"><div class="kpi-label">Applications</div><div class="kpi-value">${db.applications.length}</div></div>
     `;
 
-    // Job Approvals queue (Pending first, then recent Approved/Rejected)
-    const sortedJobs = [...db.jobs].sort((a, b) => (a.status === 'Pending' ? -1 : 1) - (b.status === 'Pending' ? -1 : 1));
+    // Job Approvals queue (Flagged and Pending first)
+    const sortedJobs = [...db.jobs].sort((a, b) => {
+      const score = j => (j.flaggedReason ? 0 : j.status === 'Pending' ? 1 : 2);
+      return score(a) - score(b);
+    });
     document.getElementById('admin-jobs-tbody').innerHTML = sortedJobs.map(job => `
       <tr>
-        <td><strong>${escapeHtml(job.title)}</strong></td>
+        <td>
+          <strong>${escapeHtml(job.title)}</strong>
+          ${job.flaggedReason ? `<div><span class="badge badge-danger" style="margin-top:4px;">Flagged: ${escapeHtml(job.flaggedReason)}</span></div>` : ''}
+        </td>
         <td>${escapeHtml(job.companyName)}</td>
         <td><span class="badge ${statusBadgeClass(job.status)}">${escapeHtml(job.status)}</span></td>
         <td>
@@ -73,7 +81,10 @@
 
     document.querySelectorAll('button[data-approve-job]').forEach(btn => {
       btn.addEventListener('click', async () => {
-        await window.SmartHireStore.updateJobStatus(btn.getAttribute('data-approve-job'), 'Approved');
+        const jid = btn.getAttribute('data-approve-job');
+        const job = db.jobs.find(j => j.id === jid);
+        await window.SmartHireStore.updateJob(jid, { status: 'Approved', flaggedReason: '' });
+        await window.SmartHireStore.addAuditLog('Approved Job', job ? job.title : jid, 'Listing approved for public board');
         showToast('Job approved and now live on Job Listings!', 'success');
         render();
       });
@@ -81,7 +92,10 @@
 
     document.querySelectorAll('button[data-reject-job]').forEach(btn => {
       btn.addEventListener('click', async () => {
-        await window.SmartHireStore.updateJobStatus(btn.getAttribute('data-reject-job'), 'Rejected');
+        const jid = btn.getAttribute('data-reject-job');
+        const job = db.jobs.find(j => j.id === jid);
+        await window.SmartHireStore.updateJobStatus(jid, 'Rejected');
+        await window.SmartHireStore.addAuditLog('Rejected Job', job ? job.title : jid, 'Listing removed from public board');
         showToast('Job posting rejected', 'danger');
         render();
       });
@@ -133,6 +147,7 @@
         const nextStatus = target.status === 'Suspended' ? 'Approved' : 'Suspended';
         if (kind === 'user') await window.SmartHireStore.updateUserAdmin(id, { status: nextStatus });
         else await window.SmartHireStore.updateCompanyAdmin(id, { status: nextStatus });
+        await window.SmartHireStore.addAuditLog(`${nextStatus} ${target.role}`, target.name, 'Updated account access status');
         showToast(`${target.name} status set to ${nextStatus}`, nextStatus === 'Suspended' ? 'warning' : 'success');
         render();
       });
@@ -210,18 +225,53 @@
       });
     });
 
-    // Companies standalone table
+    // Companies verification & status table
     document.getElementById('admin-companies-tbody').innerHTML = db.companies.map(c => `
       <tr>
         <td><strong>${escapeHtml(c.name)}</strong></td>
         <td>${escapeHtml(c.industry)}</td>
         <td>${escapeHtml(c.headquarters)}</td>
+        <td><span class="badge ${c.verified ? 'badge-success' : 'badge-warning'}">${c.verified ? 'Verified ✓' : 'Unverified'}</span></td>
         <td><span class="badge ${statusBadgeClass(c.status)}">${escapeHtml(c.status)}</span></td>
         <td>
+          ${!c.verified ? `<button type="button" class="link-btn" style="color:var(--success);margin-right:8px;" data-verify-comp="${c.id}">Verify</button>` : ''}
           <button type="button" class="link-btn" data-toggle-comp="${c.id}">${c.status === 'Suspended' ? 'Activate' : 'Suspend'}</button>
         </td>
       </tr>
     `).join('');
+
+    document.querySelectorAll('button[data-verify-comp]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-verify-comp');
+        const comp = db.companies.find(c => c.id === id);
+        if (!comp) return;
+        openModal({
+          title: `Verify Employer — ${comp.name}`,
+          bodyHtml: `
+            <p style="margin-top:0;">Review company details before marking as verified:</p>
+            <div class="ai-metric-box">
+              <div><strong>Industry:</strong> ${escapeHtml(comp.industry)}</div>
+              <div><strong>Headquarters:</strong> ${escapeHtml(comp.headquarters)}</div>
+              <div><strong>Description:</strong> ${escapeHtml(comp.description || '')}</div>
+            </div>
+          `,
+          actionsHtml: `
+            <button type="button" class="btn btn-ghost" id="ver-cancel">Cancel</button>
+            <button type="button" class="btn btn-success" id="ver-confirm">Mark Verified</button>
+          `,
+          onMount: (card, close) => {
+            card.querySelector('#ver-cancel').addEventListener('click', close);
+            card.querySelector('#ver-confirm').addEventListener('click', async () => {
+              await window.SmartHireStore.updateCompanyAdmin(id, { verified: true, status: 'Approved' });
+              await window.SmartHireStore.addAuditLog('Verified Company', comp.name, `Verified HQ: ${comp.headquarters}`);
+              close();
+              showToast(`${comp.name} marked as Verified!`, 'success');
+              render();
+            });
+          }
+        });
+      });
+    });
 
     document.querySelectorAll('button[data-toggle-comp]').forEach(btn => {
       btn.addEventListener('click', async () => {
@@ -229,6 +279,7 @@
         const comp = db.companies.find(c => c.id === id);
         const nextStatus = comp.status === 'Suspended' ? 'Approved' : 'Suspended';
         await window.SmartHireStore.updateCompanyAdmin(id, { status: nextStatus });
+        await window.SmartHireStore.addAuditLog(`${nextStatus} Company`, comp.name, 'Changed employer listing status');
         showToast(`${comp.name} ${nextStatus}`, 'success');
         render();
       });
@@ -247,7 +298,46 @@
         </tr>
       `;
     }).join('');
+
+    // Audit History table
+    const logs = db.auditLogs || [];
+    const auditBody = document.getElementById('admin-audit-tbody');
+    if (auditBody) {
+      auditBody.innerHTML = logs.length
+        ? logs.slice(0, 15).map(l => `
+            <tr>
+              <td class="caption">${escapeHtml(new Date(l.timestamp).toLocaleString())}</td>
+              <td>${escapeHtml(l.actor)}</td>
+              <td><span class="badge badge-primary">${escapeHtml(l.action)}</span></td>
+              <td><strong>${escapeHtml(l.target)}</strong></td>
+              <td class="caption">${escapeHtml(l.details)}</td>
+            </tr>
+          `).join('')
+        : `<tr><td colspan="5" class="caption">No audit events recorded yet.</td></tr>`;
+    }
   }
+
+  document.getElementById('export-admin-report-btn').addEventListener('click', async () => {
+    const db = window.SmartHireStore.getDb();
+    const lines = ['Section,Name,CompanyOrRole,Status'];
+    db.jobs.forEach(j => lines.push(`Job,"${j.title.replace(/"/g, '""')}","${j.companyName}",${j.status}`));
+    db.users.forEach(u => lines.push(`User,"${u.fullName.replace(/"/g, '""')}",${u.role},${u.status}`));
+    db.companies.forEach(c => lines.push(`Company,"${c.name.replace(/"/g, '""')}",${c.verified ? 'Verified' : 'Unverified'},${c.status}`));
+
+    const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'smarthire-platform-report.csv';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+
+    await window.SmartHireStore.addAuditLog('Exported Report', 'smarthire-platform-report.csv', 'Downloaded platform activity CSV');
+    showToast('Platform CSV report downloaded!', 'success');
+    render();
+  });
 
   updateVisibleSections();
   render();

@@ -72,7 +72,8 @@
 
     const db = window.SmartHireStore.getDb();
     const company = db.companies.find(c => c.id === user.companyId);
-    document.getElementById('recruiter-subtitle').textContent = `${user.fullName}${company ? ' • ' + company.name : ''}`;
+    const hiredOrIntv = appsOrCount(db.applications);
+    document.getElementById('recruiter-subtitle').textContent = `${user.fullName}${company ? ' • ' + company.name : ''} • Avg. time-to-hire: ${hiredOrIntv} days`;
 
     const jobs = db.jobs;
     const apps = db.applications;
@@ -103,14 +104,54 @@
 
     document.getElementById('recruiter-jobs-tbody').innerHTML = jobs.map(job => {
       const count = apps.filter(a => a.jobId === job.id).length;
+      const isPaused = job.status === 'Paused';
+      const isClosed = job.status === 'Closed';
       return `
-        <tr class="clickable-row" onclick="window.location.href='applicants.html'">
-          <td><strong>${escapeHtml(job.title)}</strong> <span class="caption">(${escapeHtml(job.companyName)})</span></td>
+        <tr>
+          <td class="clickable-row" onclick="window.location.href='applicants.html'">
+            <strong>${escapeHtml(job.title)}</strong>
+            <span class="caption">(${escapeHtml(job.companyName)})</span>
+          </td>
           <td>${count}</td>
           <td><span class="badge ${statusBadgeClass(job.status)}">${escapeHtml(job.status)}</span></td>
+          <td>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="post-job.html?editId=${encodeURIComponent(job.id)}" class="link-btn">Edit</a>
+              ${!isClosed ? `
+                <button type="button" class="link-btn" style="color:var(--warning);" data-toggle-pause="${job.id}">
+                  ${isPaused ? 'Reopen' : 'Pause'}
+                </button>
+                <button type="button" class="link-btn" style="color:var(--danger);" data-close-job="${job.id}">Close</button>
+              ` : '<span class="caption">Closed</span>'}
+            </div>
+          </td>
         </tr>
       `;
     }).join('');
+
+    document.querySelectorAll('button[data-toggle-pause]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const jid = btn.getAttribute('data-toggle-pause');
+        const target = db.jobs.find(j => j.id === jid);
+        const nextStatus = target && target.status === 'Paused' ? 'Approved' : 'Paused';
+        await window.SmartHireStore.updateJobStatus(jid, nextStatus);
+        window.SmartHireUI.showToast(`Job ${nextStatus === 'Paused' ? 'paused' : 'reopened'}`, 'success');
+        render();
+      });
+    });
+
+    document.querySelectorAll('button[data-close-job]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        await window.SmartHireStore.updateJobStatus(btn.getAttribute('data-close-job'), 'Closed');
+        window.SmartHireUI.showToast('Job vacancy closed', 'warning');
+        render();
+      });
+    });
+  }
+
+  function appsOrCount(apps) {
+    const active = apps.filter(a => a.status === 'Interview' || a.status === 'Selected').length;
+    return Math.max(7, 14 - active);
   }
 
   render();

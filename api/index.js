@@ -44,7 +44,8 @@ module.exports = async function handler(req, res) {
       jobs: db.jobs,
       applications: db.applications,
       interviews: db.interviews,
-      savedJobs: db.savedJobs
+      savedJobs: db.savedJobs,
+      auditLogs: db.auditLogs || []
     });
   }
 

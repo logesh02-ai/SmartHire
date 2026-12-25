@@ -15,7 +15,10 @@
           <h1>Admin dashboard</h1>
           <div class="caption">Only the admin role can open this page. Approve job postings and manage users &amp; companies.</div>
         </div>
-        <div class="avatar-circle" id="portal-avatar">AD</div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" id="export-admin-report-btn">Export CSV Report</button>
+          <div class="avatar-circle" id="portal-avatar">AD</div>
+        </div>
       </div>
 
       <section id="overview">
@@ -57,7 +60,7 @@
       </section>
 
       <section id="companies-section" style="display:none;">
-        <h2>Registered companies</h2>
+        <h2>Registered companies &amp; verification</h2>
         <div class="table-wrap">
           <table>
             <thead>
@@ -65,6 +68,7 @@
                 <th>Company</th>
                 <th>Industry</th>
                 <th>Headquarters</th>
+                <th>Verification</th>
                 <th>Status</th>
                 <th>Action</th>
               </tr>
@@ -87,6 +91,24 @@
               </tr>
             </thead>
             <tbody id="admin-apps-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="audit-section">
+        <h2>Audit history</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Admin</th>
+                <th>Action</th>
+                <th>Target</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody id="admin-audit-tbody"></tbody>
           </table>
         </div>
       </section>

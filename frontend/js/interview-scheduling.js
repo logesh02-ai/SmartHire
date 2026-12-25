@@ -51,7 +51,7 @@
       <tr>
         <td>
           <strong>${escapeHtml(intv.candidateName)}</strong>
-          <div class="caption">${escapeHtml(intv.jobTitle)} • ${escapeHtml(intv.type)}</div>
+          <div class="caption">${escapeHtml(intv.jobTitle)} • ${escapeHtml(intv.type)} • ${escapeHtml(intv.interviewer || 'Hiring Panel')}</div>
         </td>
         <td>${escapeHtml(formatInterviewDate(intv.date, intv.time))}</td>
         <td><span class="badge ${statusBadgeClass(intv.status)}">${escapeHtml(intv.status)}</span></td>
@@ -157,11 +157,13 @@
       date,
       time,
       type,
-      meetingLink
+      meetingLink,
+      interviewer: document.getElementById('int-interviewer').value.trim() || 'Hiring Panel'
     });
 
     showToast('Interview scheduled and synced to candidate!', 'success');
     document.getElementById('int-link').value = '';
+    document.getElementById('int-interviewer').value = '';
     renderTable();
     checkClash();
   });

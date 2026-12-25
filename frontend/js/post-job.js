@@ -12,7 +12,23 @@
   const user = window.SmartHireStore.getCurrentUser();
   renderAvatar(user);
 
+  const editId = new URLSearchParams(window.location.search).get('editId');
   let skills = [];
+
+  if (editId) {
+    const existing = window.SmartHireStore.getDb().jobs.find(j => j.id === editId);
+    if (existing) {
+      document.querySelector('h1').textContent = 'Edit job posting';
+      document.getElementById('job-title').value = existing.title || '';
+      document.getElementById('job-desc').value = existing.description || '';
+      document.getElementById('job-sal-min').value = existing.salaryMin || 5;
+      document.getElementById('job-sal-max').value = existing.salaryMax || 8;
+      document.getElementById('job-location').value = existing.location || '';
+      document.getElementById('job-type').value = existing.employmentType || 'Full-time';
+      skills = [...(existing.skills || [])];
+      document.getElementById('submit-approval-btn').textContent = 'Update job posting';
+    }
+  }
 
   function renderSkills() {
     const list = document.getElementById('job-skills-list');
@@ -71,6 +87,21 @@
       valid = false;
     }
     if (!valid) return;
+
+    if (editId) {
+      await window.SmartHireStore.updateJob(editId, {
+        title,
+        description,
+        skills: skills.length ? skills : ['Communication'],
+        salaryMin,
+        salaryMax: Math.max(salaryMin, salaryMax),
+        location,
+        employmentType
+      });
+      showToast('Job posting updated!', 'success');
+      window.location.href = 'recruiter-dashboard.html';
+      return;
+    }
 
     await window.SmartHireStore.createJob({
       title,
@@ -138,5 +169,17 @@
 
   document.getElementById('save-draft-btn').addEventListener('click', () => saveJob('Draft'));
 
+  document.getElementById('ai-jd-helper-btn').addEventListener('click', () => {
+    const draft = window.SmartHireAI.draftJobDescription({
+      title: document.getElementById('job-title').value.trim(),
+      skills,
+      employmentType: document.getElementById('job-type').value,
+      location: document.getElementById('job-location').value.trim()
+    });
+    document.getElementById('job-desc').value = draft;
+    showToast('Draft job description generated — review and customize before publishing.', 'success');
+  });
+
+  renderSkills();
   renderDrafts();
 })();

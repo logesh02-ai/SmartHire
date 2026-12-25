@@ -66,6 +66,9 @@
             <p class="job-meta" style="margin:0 0 8px;">${escapeHtml(company.industry)}</p>
             <p class="job-meta" style="margin:0 0 12px;">Head office: ${escapeHtml(company.headquarters)}</p>
             <a href="jobs.html?company=${encodeURIComponent(job.companyName)}" class="link-btn">See all openings</a>
+            <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
+              <button type="button" class="link-btn" id="report-job-btn" style="color:var(--text-muted);font-size:13px;">Report / flag listing</button>
+            </div>
           </div>
 
           ${user && user.role === 'candidate' ? (() => {
@@ -144,6 +147,35 @@
     if (matchBtn && user) {
       matchBtn.addEventListener('click', () => {
         window.SmartHireAI.openJobMatchModal(user, job, render);
+      });
+    }
+
+    const reportBtn = document.getElementById('report-job-btn');
+    if (reportBtn) {
+      reportBtn.addEventListener('click', () => {
+        openModal({
+          title: 'Report Job Listing',
+          bodyHtml: `
+            <p class="caption" style="margin-top:0;">Flag this posting for administrator moderation.</p>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="flag-reason-input" class="form-label">Reason</label>
+              <input type="text" id="flag-reason-input" class="input" placeholder="e.g. Misleading salary or outdated vacancy" />
+            </div>
+          `,
+          actionsHtml: `
+            <button type="button" class="btn btn-ghost" id="flag-cancel">Cancel</button>
+            <button type="button" class="btn btn-danger" id="flag-submit">Submit Report</button>
+          `,
+          onMount: (card, close) => {
+            card.querySelector('#flag-cancel').addEventListener('click', close);
+            card.querySelector('#flag-submit').addEventListener('click', async () => {
+              const reason = card.querySelector('#flag-reason-input').value.trim() || 'Flagged by visitor';
+              await window.SmartHireStore.flagJob(job.id, reason);
+              close();
+              showToast('Job flagged for Admin review', 'warning');
+            });
+          }
+        });
       });
     }
   }

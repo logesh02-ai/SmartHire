@@ -35,10 +35,12 @@
         return 'badge-success';
       case 'Pending':
       case 'Under review':
+      case 'Paused':
         return 'badge-warning';
       case 'Rejected':
       case 'Suspended':
       case 'Cancelled':
+      case 'Closed':
         return 'badge-danger';
       case 'Interview':
       case 'Applied':
@@ -238,6 +240,7 @@
       candidate: [
         { key: 'dashboard', label: 'Dashboard', href: route('pages/candidate-dashboard.html') },
         { key: 'profile', label: 'My Profile', href: route('pages/candidate-profile.html') },
+        { key: 'resume-builder', label: 'Resume Builder', href: route('pages/resume-builder.html') },
         { key: 'applications', label: 'Applications', href: route('pages/applications.html') },
         { key: 'jobs', label: 'Find Jobs', href: route('pages/jobs.html') }
       ],

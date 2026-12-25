@@ -6,7 +6,8 @@
       "industry": "Software products company",
       "headquarters": "Chennai",
       "description": "Global suite of cloud software products built in India for businesses worldwide.",
-      "status": "Approved"
+      "status": "Approved",
+      "verified": true
     },
     {
       "id": "comp-deloitte",
@@ -14,7 +15,8 @@
       "industry": "Consulting & Analytics",
       "headquarters": "Bengaluru",
       "description": "Leading audit, consulting, tax, and enterprise data advisory services firm.",
-      "status": "Approved"
+      "status": "Approved",
+      "verified": true
     },
     {
       "id": "comp-freshworks",
@@ -22,7 +24,8 @@
       "industry": "SaaS & Customer Engagement",
       "headquarters": "Chennai",
       "description": "Modern cloud-based customer service, IT, and CRM software solutions.",
-      "status": "Approved"
+      "status": "Approved",
+      "verified": true
     },
     {
       "id": "comp-tcs",
@@ -30,7 +33,8 @@
       "industry": "IT Services & Digital Design",
       "headquarters": "Coimbatore",
       "description": "Enterprise technology consulting, digital transformation, and product design hubs.",
-      "status": "Approved"
+      "status": "Approved",
+      "verified": true
     },
     {
       "id": "comp-infosys",
@@ -38,7 +42,8 @@
       "industry": "Digital Services & Cloud",
       "headquarters": "Bengaluru",
       "description": "Next-generation digital services, cloud infrastructure, and quality engineering.",
-      "status": "Approved"
+      "status": "Approved",
+      "verified": false
     }
   ],
   "users": [
@@ -57,11 +62,13 @@
         "graduationYear": "2026",
         "experience": "Fresher",
         "jobPreference": "",
+        "projects": "Smart Inventory Tracker (Python + SQL); Responsive Portfolio Site (HTML/CSS/JS)",
         "skills": [
           "Python",
           "SQL",
           "JavaScript"
         ],
+        "assessments": [],
         "resumeName": "resume.pdf",
         "resumeSizeKb": 420,
         "resumeDataUrl": ""
@@ -485,6 +492,7 @@
       "time": "10:00",
       "type": "Video",
       "meetingLink": "https://meet.smarthire.dev/meena-ux",
+      "interviewer": "Karthik V (Design Lead)",
       "status": "Pending"
     },
     {
@@ -499,6 +507,7 @@
       "time": "14:00",
       "type": "Video",
       "meetingLink": "https://meet.smarthire.dev/arun-fe",
+      "interviewer": "Karthik V (Frontend Architect)",
       "status": "Approved"
     },
     {
@@ -513,6 +522,7 @@
       "time": "10:00",
       "type": "Video",
       "meetingLink": "https://meet.smarthire.dev/tcs-priya",
+      "interviewer": "Ananya R (UX Manager)",
       "status": "Approved"
     }
   ],
@@ -520,5 +530,23 @@
     "user-priya": [
       "job-1"
     ]
-  }
+  },
+  "auditLogs": [
+    {
+      "id": "audit-1",
+      "actor": "Platform Admin",
+      "action": "Verified Company",
+      "target": "Zoho",
+      "details": "Verified employer headquarters and domain",
+      "timestamp": "2026-12-23T10:00:00Z"
+    },
+    {
+      "id": "audit-2",
+      "actor": "Platform Admin",
+      "action": "Approved Job",
+      "target": "Frontend Developer (Zoho)",
+      "details": "Approved listing for public job board",
+      "timestamp": "2026-12-23T10:15:00Z"
+    }
+  ]
 }

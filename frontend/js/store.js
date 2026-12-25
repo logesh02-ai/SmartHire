@@ -6,11 +6,11 @@
 
   const DEFAULT_DB = {
     companies: [
-      { id: 'comp-zoho', name: 'Zoho', industry: 'Software products company', headquarters: 'Chennai', description: 'Global suite of cloud software products built in India for businesses worldwide.', status: 'Approved' },
-      { id: 'comp-deloitte', name: 'Deloitte', industry: 'Consulting & Analytics', headquarters: 'Bengaluru', description: 'Leading audit, consulting, tax, and enterprise data advisory services firm.', status: 'Approved' },
-      { id: 'comp-freshworks', name: 'Freshworks', industry: 'SaaS & Customer Engagement', headquarters: 'Chennai', description: 'Modern cloud-based customer service, IT, and CRM software solutions.', status: 'Approved' },
-      { id: 'comp-tcs', name: 'TCS', industry: 'IT Services & Digital Design', headquarters: 'Coimbatore', description: 'Enterprise technology consulting, digital transformation, and product design hubs.', status: 'Approved' },
-      { id: 'comp-infosys', name: 'Infosys', industry: 'Digital Services & Cloud', headquarters: 'Bengaluru', description: 'Next-generation digital services, cloud infrastructure, and quality engineering.', status: 'Approved' }
+      { id: 'comp-zoho', name: 'Zoho', industry: 'Software products company', headquarters: 'Chennai', description: 'Global suite of cloud software products built in India for businesses worldwide.', status: 'Approved', verified: true },
+      { id: 'comp-deloitte', name: 'Deloitte', industry: 'Consulting & Analytics', headquarters: 'Bengaluru', description: 'Leading audit, consulting, tax, and enterprise data advisory services firm.', status: 'Approved', verified: true },
+      { id: 'comp-freshworks', name: 'Freshworks', industry: 'SaaS & Customer Engagement', headquarters: 'Chennai', description: 'Modern cloud-based customer service, IT, and CRM software solutions.', status: 'Approved', verified: true },
+      { id: 'comp-tcs', name: 'TCS', industry: 'IT Services & Digital Design', headquarters: 'Coimbatore', description: 'Enterprise technology consulting, digital transformation, and product design hubs.', status: 'Approved', verified: true },
+      { id: 'comp-infosys', name: 'Infosys', industry: 'Digital Services & Cloud', headquarters: 'Bengaluru', description: 'Next-generation digital services, cloud infrastructure, and quality engineering.', status: 'Approved', verified: false }
     ],
     users: [
       {
@@ -28,7 +28,9 @@
           graduationYear: '2026',
           experience: 'Fresher',
           jobPreference: '',
+          projects: 'Smart Inventory Tracker (Python + SQL); Responsive Portfolio Site (HTML/CSS/JS)',
           skills: ['Python', 'SQL', 'JavaScript'],
+          assessments: [],
           resumeName: 'resume.pdf',
           resumeSizeKb: 420,
           resumeDataUrl: ''
@@ -122,13 +124,17 @@
       { id: 'app-7', jobId: 'job-3', candidateId: 'user-vikram', status: 'Rejected', appliedAt: '2026-12-22T18:00:00Z', updatedAt: '2026-12-24T11:00:00Z' }
     ],
     interviews: [
-      { id: 'int-1', applicationId: 'app-6', recruiterId: 'user-recruiter', candidateId: 'user-meena', candidateName: 'Meena R', jobTitle: 'UI/UX Designer', companyName: 'TCS', date: '2027-01-04', time: '10:00', type: 'Video', meetingLink: 'https://meet.smarthire.dev/meena-ux', status: 'Pending' },
-      { id: 'int-2', applicationId: 'app-5', recruiterId: 'user-recruiter', candidateId: 'user-arun', candidateName: 'Arun K', jobTitle: 'Frontend Developer', companyName: 'Zoho', date: '2027-01-05', time: '14:00', type: 'Video', meetingLink: 'https://meet.smarthire.dev/arun-fe', status: 'Approved' },
-      { id: 'int-3', applicationId: 'app-3', recruiterId: 'user-recruiter', candidateId: 'user-priya', candidateName: 'Priya S', jobTitle: 'UI/UX Designer', companyName: 'TCS', date: '2027-01-04', time: '10:00', type: 'Video', meetingLink: 'https://meet.smarthire.dev/tcs-priya', status: 'Approved' }
+      { id: 'int-1', applicationId: 'app-6', recruiterId: 'user-recruiter', candidateId: 'user-meena', candidateName: 'Meena R', jobTitle: 'UI/UX Designer', companyName: 'TCS', date: '2027-01-04', time: '10:00', type: 'Video', meetingLink: 'https://meet.smarthire.dev/meena-ux', interviewer: 'Karthik V (Design Lead)', status: 'Pending' },
+      { id: 'int-2', applicationId: 'app-5', recruiterId: 'user-recruiter', candidateId: 'user-arun', candidateName: 'Arun K', jobTitle: 'Frontend Developer', companyName: 'Zoho', date: '2027-01-05', time: '14:00', type: 'Video', meetingLink: 'https://meet.smarthire.dev/arun-fe', interviewer: 'Karthik V (Frontend Architect)', status: 'Approved' },
+      { id: 'int-3', applicationId: 'app-3', recruiterId: 'user-recruiter', candidateId: 'user-priya', candidateName: 'Priya S', jobTitle: 'UI/UX Designer', companyName: 'TCS', date: '2027-01-04', time: '10:00', type: 'Video', meetingLink: 'https://meet.smarthire.dev/tcs-priya', interviewer: 'Ananya R (UX Manager)', status: 'Approved' }
     ],
     savedJobs: {
       'user-priya': ['job-1']
-    }
+    },
+    auditLogs: [
+      { id: 'audit-1', actor: 'Platform Admin', action: 'Verified Company', target: 'Zoho', details: 'Verified employer headquarters and domain', timestamp: '2026-12-23T10:00:00Z' },
+      { id: 'audit-2', actor: 'Platform Admin', action: 'Approved Job', target: 'Frontend Developer (Zoho)', details: 'Approved listing for public job board', timestamp: '2026-12-23T10:15:00Z' }
+    ]
   };
 
   let apiOnline = false;
@@ -467,13 +473,50 @@
   }
 
   async function updateJobStatus(jobId, status) {
+    return updateJob(jobId, { status });
+  }
+
+  async function updateJob(jobId, updates) {
     const db = getDb();
     const idx = db.jobs.findIndex(j => j.id === jobId);
     if (idx === -1) throw new Error('Job not found');
-    db.jobs[idx].status = status;
+    db.jobs[idx] = { ...db.jobs[idx], ...updates };
     saveDb(db);
-    await apiCall(`/api/jobs/${jobId}`, 'PATCH', { status }).catch(() => null);
+    await apiCall(`/api/jobs/${jobId}`, 'PATCH', updates).catch(() => null);
     return db.jobs[idx];
+  }
+
+  async function flagJob(jobId, reason) {
+    return updateJob(jobId, { flaggedReason: reason || 'Reported for review' });
+  }
+
+  async function addAuditLog(action, target, details = '') {
+    const user = getCurrentUser();
+    const db = getDb();
+    db.auditLogs = db.auditLogs || [];
+    const entry = {
+      id: `audit-${Date.now()}`,
+      actor: user ? user.fullName : 'Platform Admin',
+      action,
+      target,
+      details,
+      timestamp: new Date().toISOString()
+    };
+    db.auditLogs.unshift(entry);
+    saveDb(db);
+    await apiCall('/api/audit', 'POST', entry).catch(() => null);
+    return entry;
+  }
+
+  async function recordAssessment(userId, result) {
+    const db = getDb();
+    const idx = db.users.findIndex(u => u.id === userId);
+    if (idx === -1) return null;
+    const p = db.users[idx].profile || {};
+    const existing = Array.isArray(p.assessments) ? p.assessments : [];
+    const filtered = existing.filter(a => a.track !== result.track);
+    filtered.unshift({ ...result, completedAt: new Date().toISOString() });
+    return updateProfile(userId, { profile: { ...p, assessments: filtered } });
   }
 
   async function updateApplicationStatus(applicationId, status) {
@@ -513,6 +556,7 @@
       time: payload.time,
       type: payload.type || 'Video',
       meetingLink: payload.meetingLink || 'https://meet.smarthire.dev/room',
+      interviewer: payload.interviewer || 'Hiring Panel',
       status: 'Pending'
     };
     db.interviews.unshift(interview);
@@ -585,7 +629,11 @@
     isJobSaved,
     applyToJob,
     createJob,
+    updateJob,
     updateJobStatus,
+    flagJob,
+    addAuditLog,
+    recordAssessment,
     updateApplicationStatus,
     checkInterviewClash,
     scheduleInterview,

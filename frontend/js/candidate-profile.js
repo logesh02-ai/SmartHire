@@ -30,6 +30,7 @@
     document.getElementById('prof-grad-year').value = p.graduationYear || '';
     document.getElementById('prof-experience').value = p.experience || '';
     document.getElementById('prof-preference').value = p.jobPreference || '';
+    document.getElementById('prof-projects').value = p.projects || '';
     updateCompletionText();
     renderSkills();
     renderResumeRow();
@@ -145,6 +146,7 @@
         graduationYear: document.getElementById('prof-grad-year').value.trim(),
         experience: document.getElementById('prof-experience').value.trim(),
         jobPreference: document.getElementById('prof-preference').value.trim(),
+        projects: document.getElementById('prof-projects').value.trim(),
         skills,
         ...resumeMeta
       }
@@ -153,6 +155,21 @@
     updateCompletionText();
     renderAvatar(currentUser);
     showToast('Profile saved and job recommendations updated!', 'success');
+  });
+
+  document.getElementById('profile-analyze-resume-btn').addEventListener('click', () => {
+    window.SmartHireAI.openResumeAnalyzerModal(currentUser, async (extracted) => {
+      extracted.skills.forEach(s => {
+        if (!skills.some(ex => ex.toLowerCase() === s.toLowerCase())) skills.push(s);
+      });
+      if (!document.getElementById('prof-education').value) {
+        document.getElementById('prof-education').value = extracted.education;
+      }
+      if (!document.getElementById('prof-experience').value) {
+        document.getElementById('prof-experience').value = extracted.experience;
+      }
+      renderSkills();
+    });
   });
 
   populateForm();

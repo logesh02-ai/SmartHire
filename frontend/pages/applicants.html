@@ -18,8 +18,8 @@
         <div class="avatar-circle" id="portal-avatar">KV</div>
       </div>
 
-      <div style="display:grid;grid-template-columns:1fr 220px;gap:12px;max-width:740px;margin-bottom:20px;">
-        <input type="text" id="app-search-input" class="input" placeholder="Search applicants" aria-label="Search applicants" />
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px;">
+        <input type="text" id="app-search-input" class="input" placeholder="Search name, skill, education..." aria-label="Search applicants" />
         <select id="app-status-filter" class="select" aria-label="Filter by status">
           <option value="All">Status: All</option>
           <option value="Applied">Applied</option>
@@ -29,6 +29,14 @@
           <option value="Selected">Selected</option>
           <option value="Rejected">Rejected</option>
         </select>
+        <input type="text" id="app-skill-filter" class="input" placeholder="Skill (e.g. Python)" aria-label="Filter by skill" />
+        <input type="text" id="app-loc-filter" class="input" placeholder="Location (e.g. Chennai)" aria-label="Filter by location" />
+        <select id="app-exp-filter" class="select" aria-label="Filter by experience">
+          <option value="All">Experience: All</option>
+          <option value="Fresher">Fresher</option>
+          <option value="1-3 years">1-3 years</option>
+        </select>
+        <button type="button" class="btn btn-outline" id="compare-selected-btn">Compare Selected (0)</button>
       </div>
 
       <div class="dash-split-2-1">
@@ -36,6 +44,7 @@
           <table>
             <thead>
               <tr>
+                <th>Compare</th>
                 <th>Name</th>
                 <th>Resume</th>
                 <th>Status</th>

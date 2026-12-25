@@ -2,6 +2,18 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run vercel-build",
   "outputDirectory": "public",
+  "redirects": [
+    { "source": "/jobs", "destination": "/pages/jobs.html", "permanent": false },
+    { "source": "/login", "destination": "/pages/auth.html?mode=login", "permanent": false },
+    { "source": "/register", "destination": "/pages/auth.html?mode=register", "permanent": false },
+    { "source": "/candidate/dashboard", "destination": "/pages/candidate-dashboard.html", "permanent": false },
+    { "source": "/applications", "destination": "/pages/applications.html", "permanent": false },
+    { "source": "/resume-builder", "destination": "/pages/resume-builder.html", "permanent": false },
+    { "source": "/recruiter/dashboard", "destination": "/pages/recruiter-dashboard.html", "permanent": false },
+    { "source": "/recruiter/post-job", "destination": "/pages/post-job.html", "permanent": false },
+    { "source": "/recruiter/applicants", "destination": "/pages/applicants.html", "permanent": false },
+    { "source": "/admin/dashboard", "destination": "/pages/admin-dashboard.html", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/index" }
   ]

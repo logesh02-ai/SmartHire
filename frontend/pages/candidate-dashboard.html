@@ -15,8 +15,10 @@
           <h1 id="welcome-heading">Welcome back</h1>
           <div id="profile-missing-hint" class="caption"></div>
         </div>
-        <div style="display:flex;align-items:center;gap:12px;">
-          <button type="button" class="btn btn-outline" id="open-ai-model-btn">AI Career Model</button>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" id="open-skill-quiz-btn">Skill Quiz</button>
+          <button type="button" class="btn btn-outline btn-sm" id="open-interview-prep-btn">Interview Prep</button>
+          <button type="button" class="btn btn-primary btn-sm" id="open-ai-model-btn">AI Career Model</button>
           <div class="avatar-circle" id="portal-avatar">PS</div>
         </div>
       </div>
@@ -43,6 +45,15 @@
       <section>
         <h2>Recommended for you</h2>
         <div class="job-grid-3" id="recommended-jobs-grid"></div>
+      </section>
+
+      <section style="margin-top:32px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+          <h2 style="margin:0;">Saved jobs &amp; skill badges</h2>
+          <a href="resume-builder.html" class="link-btn">Open Resume Builder →</a>
+        </div>
+        <div id="saved-jobs-section" class="job-grid-3" style="margin-bottom:20px;"></div>
+        <div id="verified-assessments-box"></div>
       </section>
     </main>
   </div>

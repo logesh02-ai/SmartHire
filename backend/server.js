@@ -108,7 +108,8 @@ const server = http.createServer(async (req, res) => {
           jobs: db.jobs,
           applications: db.applications,
           interviews: db.interviews,
-          savedJobs: db.savedJobs
+          savedJobs: db.savedJobs,
+          auditLogs: db.auditLogs || []
         });
       }
 
@@ -278,6 +279,7 @@ const server = http.createServer(async (req, res) => {
           time: body.time,
           type: body.type || 'Video',
           meetingLink: body.meetingLink || 'https://meet.smarthire.dev/room',
+          interviewer: body.interviewer || 'Hiring Panel',
           status: 'Pending'
         };
         db.interviews.unshift(interview);
@@ -322,6 +324,21 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 200, { company: db.companies[idx] });
       }
 
+      if (pathname === '/api/audit' && req.method === 'POST') {
+        const entry = await readBody(req);
+        db.auditLogs = db.auditLogs || [];
+        db.auditLogs.unshift({
+          id: `audit-${Date.now()}`,
+          actor: entry.actor || 'Platform Admin',
+          action: entry.action || 'Action',
+          target: entry.target || '',
+          details: entry.details || '',
+          timestamp: new Date().toISOString()
+        });
+        writeDb(db);
+        return sendJson(res, 201, { auditLogs: db.auditLogs });
+      }
+
       if (pathname === '/api/reset' && req.method === 'POST') {
         fs.writeFileSync(DB_PATH, SEED_BACKUP, 'utf8');
         return sendJson(res, 200, { ok: true });
@@ -331,6 +348,24 @@ const server = http.createServer(async (req, res) => {
     } catch (err) {
       return sendJson(res, 500, { error: err.message || 'Server error' });
     }
+  }
+
+  // Clean route aliases from product plan
+  const ROUTE_REDIRECTS = {
+    '/jobs': '/pages/jobs.html',
+    '/login': '/pages/auth.html?mode=login',
+    '/register': '/pages/auth.html?mode=register',
+    '/candidate/dashboard': '/pages/candidate-dashboard.html',
+    '/applications': '/pages/applications.html',
+    '/resume-builder': '/pages/resume-builder.html',
+    '/recruiter/dashboard': '/pages/recruiter-dashboard.html',
+    '/recruiter/post-job': '/pages/post-job.html',
+    '/recruiter/applicants': '/pages/applicants.html',
+    '/admin/dashboard': '/pages/admin-dashboard.html'
+  };
+  if (ROUTE_REDIRECTS[pathname]) {
+    res.writeHead(302, { Location: ROUTE_REDIRECTS[pathname] });
+    return res.end();
   }
 
   // Static file serving

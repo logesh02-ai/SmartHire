@@ -136,6 +136,40 @@
     if (aiModelBtn) {
       aiModelBtn.onclick = () => window.SmartHireAI.openCareerModelModal(user, render);
     }
+    const quizBtn = document.getElementById('open-skill-quiz-btn');
+    if (quizBtn) {
+      quizBtn.onclick = () => window.SmartHireAI.openSkillAssessmentModal(user, render);
+    }
+    const prepBtn = document.getElementById('open-interview-prep-btn');
+    if (prepBtn) {
+      prepBtn.onclick = () => window.SmartHireAI.openInterviewPracticeModal(user);
+    }
+
+    const savedIds = (db.savedJobs && db.savedJobs[user.id]) || [];
+    const savedJobs = db.jobs.filter(j => savedIds.includes(j.id) && j.status === 'Approved');
+    const savedGrid = document.getElementById('saved-jobs-section');
+    if (savedGrid) {
+      savedGrid.innerHTML = savedJobs.length
+        ? savedJobs.map(job => `
+            <a href="job-details.html?id=${encodeURIComponent(job.id)}" class="job-card">
+              <div class="ai-card-header">
+                <h3 class="job-title">${escapeHtml(job.title)}</h3>
+                <span class="badge badge-primary">Saved</span>
+              </div>
+              <div class="job-meta">${escapeHtml(job.companyName)} - ${escapeHtml(job.location)}</div>
+              <div class="job-salary">Rs ${escapeHtml(job.salaryMin)}-${escapeHtml(job.salaryMax)} LPA</div>
+            </a>
+          `).join('')
+        : `<div class="card" style="grid-column:1 / -1;"><span class="caption">No saved jobs yet. Bookmark roles from Find Jobs or Job Details to revisit them here.</span></div>`;
+    }
+
+    const assessBox = document.getElementById('verified-assessments-box');
+    const assessments = (user.profile && user.profile.assessments) || [];
+    if (assessBox) {
+      assessBox.innerHTML = assessments.length
+        ? `<div class="card"><h3 style="margin-bottom:8px;">Skill Assessment Results</h3><div class="skills-row">${assessments.map(a => `<span class="badge ${a.passed ? 'badge-success' : 'badge-warning'}">${escapeHtml(a.track)}: ${a.score}% ${a.passed ? '✓' : ''}</span>`).join('')}</div></div>`
+        : '';
+    }
   }
 
   render();
