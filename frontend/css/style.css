@@ -595,6 +595,11 @@ h3 {
   align-items: start;
 }
 
+.auth-single {
+  max-width: 440px;
+  margin: var(--space-2) auto 0;
+}
+
 .role-toggle {
   display: grid;
   grid-template-columns: 1fr 1fr;

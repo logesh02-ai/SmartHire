@@ -6,9 +6,41 @@
   const params = new URLSearchParams(window.location.search);
   const returnUrl = params.get('returnUrl');
   const initialRole = params.get('role');
+  let activeMode = ['login', 'register', 'forgot'].includes(params.get('mode')) ? params.get('mode') : 'login';
 
   let loginRole = ['candidate', 'recruiter', 'admin'].includes(initialRole) ? initialRole : 'candidate';
   let registerRole = initialRole === 'recruiter' ? 'recruiter' : 'candidate';
+
+  const loginCard = document.getElementById('login-card');
+  const registerCard = document.getElementById('register-card');
+  const forgotCard = document.getElementById('forgot-card');
+
+  function showAuthView(mode, updateUrl = true) {
+    activeMode = ['login', 'register', 'forgot'].includes(mode) ? mode : 'login';
+    loginCard.style.display = activeMode === 'login' ? 'block' : 'none';
+    registerCard.style.display = activeMode === 'register' ? 'block' : 'none';
+    forgotCard.style.display = activeMode === 'forgot' ? 'block' : 'none';
+
+    const titles = {
+      login: 'SmartHire — Log in',
+      register: 'SmartHire — Create account',
+      forgot: 'SmartHire — Forgot password'
+    };
+    document.title = titles[activeMode];
+
+    if (updateUrl) {
+      const nextParams = new URLSearchParams(window.location.search);
+      nextParams.set('mode', activeMode);
+      window.history.pushState({ mode: activeMode }, '', `${window.location.pathname}?${nextParams.toString()}`);
+    }
+  }
+
+  window.addEventListener('popstate', () => {
+    const p = new URLSearchParams(window.location.search);
+    showAuthView(p.get('mode') || 'login', false);
+  });
+
+  showAuthView(activeMode, false);
 
   if (returnUrl) {
     document.getElementById('auth-return-banner').innerHTML = `
@@ -143,8 +175,22 @@
   });
 
   document.getElementById('focus-forgot-btn').addEventListener('click', () => {
-    const card = document.getElementById('forgot-card');
-    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    showAuthView('forgot');
     document.getElementById('forgot-email').focus();
+  });
+
+  document.getElementById('go-register-btn').addEventListener('click', () => {
+    showAuthView('register');
+    document.getElementById('reg-name').focus();
+  });
+
+  document.getElementById('go-login-from-reg-btn').addEventListener('click', () => {
+    showAuthView('login');
+    document.getElementById('login-email').focus();
+  });
+
+  document.getElementById('go-login-from-forgot-btn').addEventListener('click', () => {
+    showAuthView('login');
+    document.getElementById('login-email').focus();
   });
 })();

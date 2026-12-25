@@ -13,8 +13,8 @@
     <div class="container">
       <div id="auth-return-banner"></div>
 
-      <div class="auth-grid">
-        <!-- Card 1: Log in -->
+      <div class="auth-single">
+        <!-- View 1: Log in -->
         <section class="card" id="login-card">
           <h2>Log in</h2>
           <div class="role-toggle role-toggle-3" id="login-role-toggle" role="group" aria-label="Login role">
@@ -34,13 +34,16 @@
               <div class="field-error" id="login-password-err"></div>
             </div>
             <div class="field-error" id="login-general-err" style="margin-bottom:8px;"></div>
-            <button type="submit" class="btn btn-primary btn-block" style="margin-bottom:12px;">Log in</button>
-            <button type="button" class="link-btn" id="focus-forgot-btn">Forgot password?</button>
+            <button type="submit" class="btn btn-primary btn-block" style="margin-bottom:14px;">Log in</button>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+              <button type="button" class="link-btn" id="focus-forgot-btn">Forgot password?</button>
+              <button type="button" class="link-btn" id="go-register-btn">Create account →</button>
+            </div>
           </form>
         </section>
 
-        <!-- Card 2: Create account -->
-        <section class="card" id="register-card">
+        <!-- View 2: Create account -->
+        <section class="card" id="register-card" style="display:none;">
           <h2>Create account</h2>
           <div class="role-toggle" id="register-role-toggle" role="group" aria-label="Registration role">
             <button type="button" data-role="candidate" class="active">Candidate</button>
@@ -63,12 +66,16 @@
               <div class="field-error" id="reg-password-err"></div>
             </div>
             <div class="field-error" id="reg-general-err" style="margin-bottom:8px;"></div>
-            <button type="submit" class="btn btn-primary btn-block">Register</button>
+            <button type="submit" class="btn btn-primary btn-block" style="margin-bottom:14px;">Register</button>
+            <div style="text-align:center;">
+              <span class="caption">Already have an account?</span>
+              <button type="button" class="link-btn" id="go-login-from-reg-btn" style="margin-left:4px;">Log in</button>
+            </div>
           </form>
         </section>
 
-        <!-- Card 3: Forgot password -->
-        <section class="card" id="forgot-card">
+        <!-- View 3: Forgot password -->
+        <section class="card" id="forgot-card" style="display:none;">
           <h2>Forgot password</h2>
           <form id="forgot-form" novalidate>
             <div class="form-group">
@@ -77,7 +84,10 @@
               <div class="field-error" id="forgot-email-err"></div>
             </div>
             <div id="forgot-feedback" style="margin-bottom:12px;"></div>
-            <button type="submit" class="btn btn-primary btn-block">Send reset link</button>
+            <button type="submit" class="btn btn-primary btn-block" style="margin-bottom:14px;">Send reset link</button>
+            <div style="text-align:center;">
+              <button type="button" class="link-btn" id="go-login-from-forgot-btn">← Back to Log in</button>
+            </div>
           </form>
         </section>
       </div>
