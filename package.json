@@ -4,7 +4,8 @@
   "description": "SmartHire - Advanced Recruitment Platform with Candidate, Recruiter, and Admin portals",
   "main": "backend/server.js",
   "scripts": {
-    "start": "node backend/server.js"
+    "start": "node backend/server.js",
+    "vercel-build": "node -e \"const fs=require('fs');fs.cpSync('frontend','public',{recursive:true});\""
   },
   "license": "MIT"
 }

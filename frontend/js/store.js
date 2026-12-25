@@ -185,18 +185,20 @@
       saveDb(clone(DEFAULT_DB), false);
     }
     try {
-      const remote = await apiCall('/api/state');
-      if (remote && Array.isArray(remote.jobs)) {
-        const local = getDb();
-        // Preserve resumeDataUrl or local passwords if stripped by API
-        const mergedUsers = remote.users.map(ru => {
-          const lu = local.users.find(u => u.id === ru.id);
-          return { ...lu, ...ru, password: (lu && lu.password) || 'password123' };
-        });
-        saveDb({ ...remote, users: mergedUsers }, false);
+      const health = await apiCall('/api/health');
+      if (health && health.persistent) {
+        const remote = await apiCall('/api/state');
+        if (remote && Array.isArray(remote.jobs)) {
+          const local = getDb();
+          const mergedUsers = remote.users.map(ru => {
+            const lu = local.users.find(u => u.id === ru.id);
+            return { ...lu, ...ru, password: (lu && lu.password) || 'password123' };
+          });
+          saveDb({ ...remote, users: mergedUsers }, false);
+        }
       }
     } catch {
-      // Offline / static mode uses localStorage seamlessly
+      // Offline / static / ephemeral mode uses localStorage seamlessly
     }
     return getDb();
   }

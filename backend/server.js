@@ -83,7 +83,7 @@ const server = http.createServer(async (req, res) => {
       const db = readDb();
 
       if (pathname === '/api/health' && req.method === 'GET') {
-        return sendJson(res, 200, { ok: true, service: 'SmartHire API' });
+        return sendJson(res, 200, { ok: true, service: 'SmartHire API', persistent: true });
       }
 
       if (pathname === '/api/model/match' && req.method === 'POST') {
