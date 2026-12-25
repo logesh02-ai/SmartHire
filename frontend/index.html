@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartHire — Find Your Dream Job</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Find Your Dream Job</h1>
+        <p class="hero-subtitle">Discover openings from companies that are hiring now</p>
+        <form class="hero-search" id="hero-search-form" novalidate>
+          <input type="text" id="hero-q" class="input" placeholder="Job title or keyword" aria-label="Job title or keyword" />
+          <input type="text" id="hero-loc" class="input" placeholder="Location" aria-label="Location" />
+          <button type="submit" class="btn btn-primary">Search Jobs</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+          <h2 style="margin:0;">Featured jobs</h2>
+          <a href="pages/jobs.html" class="link-btn">View all jobs →</a>
+        </div>
+        <div class="job-grid-4" id="featured-jobs-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="companies" style="padding-top:8px;">
+      <div class="container">
+        <h2>Popular companies</h2>
+        <div class="company-grid-5" id="popular-companies-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="about" style="padding-top:8px;">
+      <div class="container">
+        <div class="card" style="background:var(--surface);border-color:transparent;">
+          <h2>About SmartHire</h2>
+          <p style="margin:0;color:var(--text-muted);max-width:780px;">
+            SmartHire connects candidates with verified companies while giving recruiters structured tools to post jobs,
+            shortlist applicants, and schedule clash-free interviews under administrator oversight.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

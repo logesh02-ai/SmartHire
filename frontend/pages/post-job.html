@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartHire — Post a Job</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="portal-shell">
+    <aside class="portal-sidebar" id="portal-sidebar"></aside>
+    <main class="portal-main">
+      <div class="portal-topbar">
+        <div>
+          <h1>Post a job</h1>
+          <div class="caption">New posts stay Pending until an administrator approves them.</div>
+        </div>
+        <div class="avatar-circle" id="portal-avatar">KV</div>
+      </div>
+
+      <form id="post-job-form" novalidate style="max-width:880px;">
+        <div class="form-group">
+          <label for="job-title" class="form-label">Job title</label>
+          <input type="text" id="job-title" class="input" placeholder="e.g. Frontend Developer" />
+          <div class="field-error" id="job-title-err"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="job-desc" class="form-label">Description</label>
+          <textarea id="job-desc" class="textarea" placeholder="Describe the role"></textarea>
+          <div class="field-error" id="job-desc-err"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="job-skill-input" class="form-label">Required skills</label>
+          <input type="text" id="job-skill-input" class="input" placeholder="Add skill tags (type and press Enter)" />
+          <div class="skills-row" id="job-skills-list" style="margin-top:10px;"></div>
+        </div>
+
+        <div class="form-grid-4">
+          <div class="form-group">
+            <label for="job-sal-min" class="form-label">Minimum salary (LPA)</label>
+            <input type="number" id="job-sal-min" class="input" placeholder="Enter" min="1" max="100" />
+          </div>
+          <div class="form-group">
+            <label for="job-sal-max" class="form-label">Maximum salary (LPA)</label>
+            <input type="number" id="job-sal-max" class="input" placeholder="Enter" min="1" max="100" />
+          </div>
+          <div class="form-group">
+            <label for="job-location" class="form-label">Location</label>
+            <input type="text" id="job-location" class="input" placeholder="Enter" />
+          </div>
+          <div class="form-group">
+            <label for="job-type" class="form-label">Employment type</label>
+            <select id="job-type" class="select">
+              <option value="Full-time">Full-time</option>
+              <option value="Internship">Internship</option>
+              <option value="Remote">Remote</option>
+              <option value="Contract">Contract</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
+          <button type="submit" class="btn btn-primary" id="submit-approval-btn">Submit for approval</button>
+          <button type="button" class="btn btn-outline" id="save-draft-btn">Save draft</button>
+        </div>
+      </form>
+
+      <section style="margin-top:32px;max-width:880px;" id="saved-drafts-section"></section>
+    </main>
+  </div>
+
+  <script src="../js/store.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/post-job.js"></script>
+</body>
+</html>

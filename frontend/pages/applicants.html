@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartHire — Applicant Management</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="portal-shell">
+    <aside class="portal-sidebar" id="portal-sidebar"></aside>
+    <main class="portal-main">
+      <div class="portal-topbar">
+        <div>
+          <h1>Applicant management</h1>
+          <div class="caption">Review applicants, inspect resumes, and update statuses (syncs immediately with candidates).</div>
+        </div>
+        <div class="avatar-circle" id="portal-avatar">KV</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 220px;gap:12px;max-width:740px;margin-bottom:20px;">
+        <input type="text" id="app-search-input" class="input" placeholder="Search applicants" aria-label="Search applicants" />
+        <select id="app-status-filter" class="select" aria-label="Filter by status">
+          <option value="All">Status: All</option>
+          <option value="Applied">Applied</option>
+          <option value="Under review">Under review</option>
+          <option value="Shortlisted">Shortlisted</option>
+          <option value="Interview">Interview</option>
+          <option value="Selected">Selected</option>
+          <option value="Rejected">Rejected</option>
+        </select>
+      </div>
+
+      <div class="dash-split-2-1">
+        <div class="table-wrap" style="margin-bottom:0;">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Resume</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="applicants-tbody"></tbody>
+          </table>
+        </div>
+
+        <aside class="card" id="applicant-detail-panel"></aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/store.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/ai-model.js"></script>
+  <script src="../js/applicant-management.js"></script>
+</body>
+</html>

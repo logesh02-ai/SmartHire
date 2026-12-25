@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartHire — Recruiter Dashboard</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="portal-shell">
+    <aside class="portal-sidebar" id="portal-sidebar"></aside>
+    <main class="portal-main">
+      <div class="portal-topbar">
+        <div>
+          <h1>Recruiter dashboard</h1>
+          <div class="caption" id="recruiter-subtitle"></div>
+        </div>
+        <div class="avatar-circle" id="portal-avatar">KV</div>
+      </div>
+
+      <section class="kpi-grid-4" id="recruiter-kpis"></section>
+
+      <section class="dash-split-1-1">
+        <div class="card">
+          <h3>Applicants per job</h3>
+          <div class="chart-box"><canvas id="chart-applicants-job"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Hiring stages</h3>
+          <div class="chart-box"><canvas id="chart-hiring-stages"></canvas></div>
+        </div>
+      </section>
+
+      <section class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Job</th>
+              <th>Applicants</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="recruiter-jobs-tbody"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/store.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/recruiter-dashboard.js"></script>
+</body>
+</html>

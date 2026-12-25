@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartHire — Admin Dashboard</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="portal-shell">
+    <aside class="portal-sidebar" id="portal-sidebar"></aside>
+    <main class="portal-main" id="admin-main">
+      <div class="portal-topbar">
+        <div>
+          <h1>Admin dashboard</h1>
+          <div class="caption">Only the admin role can open this page. Approve job postings and manage users &amp; companies.</div>
+        </div>
+        <div class="avatar-circle" id="portal-avatar">AD</div>
+      </div>
+
+      <section id="overview">
+        <div class="kpi-grid-4" id="admin-kpis"></div>
+      </section>
+
+      <section id="approvals-section">
+        <h2>Job approvals</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Job</th>
+                <th>Company</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-jobs-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="users-section">
+        <h2>Users &amp; companies</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>User / company</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-entities-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="companies-section" style="display:none;">
+        <h2>Registered companies</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Industry</th>
+                <th>Headquarters</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-companies-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="applications-section" style="display:none;">
+        <h2>Platform applications</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Candidate</th>
+                <th>Job</th>
+                <th>Company</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="admin-apps-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/store.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/admin-dashboard.js"></script>
+</body>
+</html>

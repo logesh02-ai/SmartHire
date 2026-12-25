@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartHire — Find Jobs</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container" style="padding-bottom:48px;">
+    <form class="listing-search-bar" id="listing-search-form" novalidate>
+      <input type="text" id="filter-q" class="input" placeholder="Job title" aria-label="Job title" />
+      <input type="text" id="filter-loc" class="input" placeholder="Location" aria-label="Location" />
+      <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+
+    <div class="listing-layout">
+      <aside class="filters-card desktop-filters" aria-label="Job Filters">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <h2 style="margin:0;">Filters</h2>
+          <button type="button" class="link-btn" id="desktop-clear-filters">Clear</button>
+        </div>
+        <div id="desktop-filters-body"></div>
+      </aside>
+
+      <section aria-label="Job Results">
+        <button type="button" class="btn btn-outline mobile-filter-trigger" id="open-mobile-filters" style="margin-bottom:16px;">Filters</button>
+
+        <div class="listing-toolbar">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <span id="results-count" style="font-size:15px;color:var(--text-muted);">0 jobs found</span>
+            <span id="active-company-pill"></span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <label for="sort-select" class="caption" style="font-weight:600;color:var(--primary);">Sort:</label>
+            <select id="sort-select" class="select" style="width:auto;min-height:38px;padding:6px 12px;font-size:14px;">
+              <option value="newest">Newest</option>
+              <option value="best-match">Best AI Match</option>
+              <option value="salary-desc">Salary: High to Low</option>
+              <option value="salary-asc">Salary: Low to High</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="job-grid-2" id="jobs-results-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="bottom-sheet-backdrop" id="mobile-filters-sheet">
+    <div class="bottom-sheet" role="dialog" aria-modal="true" aria-label="Filter jobs">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+        <h2 style="margin:0;">Filters</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="close-mobile-filters">Done</button>
+      </div>
+      <div id="mobile-filters-body"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;">
+        <button type="button" class="btn btn-outline" id="mobile-clear-filters">Clear filters</button>
+        <button type="button" class="btn btn-primary" id="mobile-apply-filters">Show jobs</button>
+      </div>
+    </div>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="../js/store.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/ai-model.js"></script>
+  <script src="../js/jobs.js"></script>
+</body>
+</html>

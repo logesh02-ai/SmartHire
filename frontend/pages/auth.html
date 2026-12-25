@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartHire — Login &amp; Registration</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="auth-wrapper">
+    <div class="container">
+      <div class="demo-bar">
+        <div>
+          <strong>Quick Demo Access</strong>
+          <div class="caption">Jump directly into any role portal, or use the forms below (demo password: <code>password123</code>).</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" id="demo-candidate-btn">Demo Candidate (Priya S)</button>
+          <button type="button" class="btn btn-outline btn-sm" id="demo-recruiter-btn">Demo Recruiter (Karthik V)</button>
+          <button type="button" class="btn btn-outline btn-sm" id="demo-admin-btn">Demo Admin</button>
+        </div>
+      </div>
+
+      <div id="auth-return-banner"></div>
+
+      <div class="auth-grid">
+        <!-- Card 1: Log in -->
+        <section class="card" id="login-card">
+          <h2>Log in</h2>
+          <div class="role-toggle role-toggle-3" id="login-role-toggle" role="group" aria-label="Login role">
+            <button type="button" data-role="candidate" class="active">Candidate</button>
+            <button type="button" data-role="recruiter">Recruiter</button>
+            <button type="button" data-role="admin">Admin</button>
+          </div>
+          <form id="login-form" novalidate>
+            <div class="form-group">
+              <label for="login-email" class="form-label">Email</label>
+              <input type="email" id="login-email" class="input" placeholder="Enter email" />
+              <div class="field-error" id="login-email-err"></div>
+            </div>
+            <div class="form-group">
+              <label for="login-password" class="form-label">Password</label>
+              <input type="password" id="login-password" class="input" placeholder="Enter password" />
+              <div class="field-error" id="login-password-err"></div>
+            </div>
+            <div class="field-error" id="login-general-err" style="margin-bottom:8px;"></div>
+            <button type="submit" class="btn btn-primary btn-block" style="margin-bottom:12px;">Log in</button>
+            <button type="button" class="link-btn" id="focus-forgot-btn">Forgot password?</button>
+          </form>
+        </section>
+
+        <!-- Card 2: Create account -->
+        <section class="card" id="register-card">
+          <h2>Create account</h2>
+          <div class="role-toggle" id="register-role-toggle" role="group" aria-label="Registration role">
+            <button type="button" data-role="candidate" class="active">Candidate</button>
+            <button type="button" data-role="recruiter">Recruiter</button>
+          </div>
+          <form id="register-form" novalidate>
+            <div class="form-group">
+              <label for="reg-name" class="form-label">Full name</label>
+              <input type="text" id="reg-name" class="input" placeholder="Enter full name" />
+              <div class="field-error" id="reg-name-err"></div>
+            </div>
+            <div class="form-group">
+              <label for="reg-email" class="form-label">Email</label>
+              <input type="email" id="reg-email" class="input" placeholder="Enter email" />
+              <div class="field-error" id="reg-email-err"></div>
+            </div>
+            <div class="form-group">
+              <label for="reg-password" class="form-label">Password</label>
+              <input type="password" id="reg-password" class="input" placeholder="Enter password" />
+              <div class="field-error" id="reg-password-err"></div>
+            </div>
+            <div class="field-error" id="reg-general-err" style="margin-bottom:8px;"></div>
+            <button type="submit" class="btn btn-primary btn-block">Register</button>
+          </form>
+        </section>
+
+        <!-- Card 3: Forgot password -->
+        <section class="card" id="forgot-card">
+          <h2>Forgot password</h2>
+          <form id="forgot-form" novalidate>
+            <div class="form-group">
+              <label for="forgot-email" class="form-label">Registered email</label>
+              <input type="email" id="forgot-email" class="input" placeholder="Enter registered email" />
+              <div class="field-error" id="forgot-email-err"></div>
+            </div>
+            <div id="forgot-feedback" style="margin-bottom:12px;"></div>
+            <button type="submit" class="btn btn-primary btn-block">Send reset link</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/store.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/auth.js"></script>
+</body>
+</html>

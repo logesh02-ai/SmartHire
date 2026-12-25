@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartHire — Candidate Dashboard</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="portal-shell">
+    <aside class="portal-sidebar" id="portal-sidebar"></aside>
+    <main class="portal-main">
+      <div class="portal-topbar">
+        <div>
+          <h1 id="welcome-heading">Welcome back</h1>
+          <div id="profile-missing-hint" class="caption"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button type="button" class="btn btn-outline" id="open-ai-model-btn">AI Career Model</button>
+          <div class="avatar-circle" id="portal-avatar">PS</div>
+        </div>
+      </div>
+
+      <section class="kpi-grid-4" id="candidate-kpis"></section>
+
+      <section class="dash-split-2-1">
+        <div class="table-wrap" style="margin-bottom:0;">
+          <table>
+            <thead>
+              <tr>
+                <th>Job</th>
+                <th>Company</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="candidate-apps-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="card" id="upcoming-interviews-card"></div>
+      </section>
+
+      <section>
+        <h2>Recommended for you</h2>
+        <div class="job-grid-3" id="recommended-jobs-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/store.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/ai-model.js"></script>
+  <script src="../js/candidate-dashboard.js"></script>
+</body>
+</html>
