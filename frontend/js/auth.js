@@ -147,17 +147,4 @@
     card.scrollIntoView({ behavior: 'smooth', block: 'center' });
     document.getElementById('forgot-email').focus();
   });
-
-  document.getElementById('demo-candidate-btn').addEventListener('click', async () => {
-    const user = await window.SmartHireStore.quickLogin('candidate');
-    redirectAfterAuth(user);
-  });
-  document.getElementById('demo-recruiter-btn').addEventListener('click', async () => {
-    const user = await window.SmartHireStore.quickLogin('recruiter');
-    redirectAfterAuth(user);
-  });
-  document.getElementById('demo-admin-btn').addEventListener('click', async () => {
-    const user = await window.SmartHireStore.quickLogin('admin');
-    redirectAfterAuth(user);
-  });
 })();

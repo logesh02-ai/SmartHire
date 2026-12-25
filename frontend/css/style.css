@@ -623,19 +623,6 @@ h3 {
   color: var(--white);
 }
 
-.demo-bar {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px 20px;
-  margin-bottom: var(--space-3);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
 /* Portal Layout (Candidate, Recruiter, Admin) */
 .portal-shell {
   display: grid;
